@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine, Yash 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Comic Sans MS", "Poppins", cursive;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffd6e8, #e7d7ff, #ffe7cc);
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  padding: 20px;
+  text-align: center;
+  animation: fade 0.6s ease-in-out;
+}
+
+.slide.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1, h2 {
+  color: #ff4d88;
+}
+
+p {
+  max-width: 700px;
+  font-size: 18px;
+  color: #444;
+}
+
+button {
+  margin: 10px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.yes { background: #ff85a2; color: white; }
+.maybe { background: #ffcc70; }
+.no { background: #9aa3ff; color: white; }
+.back { background: #ffd1e8; color: #ff4d88; }
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+ {
+  font-size: 100px;
+  animation: wobble 1.2s infinite;
+}
+
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+  font-size: 24px;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes wobble {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="slide active" id="page1">
+  <h1>Yash, will you be my Valentine? 💖</h1>
+  <p>Just potato asking her favourite person 🧸💘</p>
+  <button class="yes" onclick="showPage(2)">Yes 💕</button>
+  <button class="maybe" onclick="showPage(3)">Maybe 🥺</button>
+  <button class="no" onclick="showPage(4)">No 😠</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="slide" id="page2">
+  <h2>Good decision, Yash 😌💘</h2>
+  <p>
+    I’m so happy I met you, Yash.<br/>
+    You made me realise that love can exist without fights, fear, or worries.<br/>
+    With you, love feels calm, safe, and happy.<br/>
+    <strong>You’re truly the best I could ever get 💕</strong>
+  </p>
+  <p>Forever grateful to have you, Yash 💞</p>
+  <button class="back" onclick="showPage(1)">⬅ Back to Main 💖</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="slide" id="page3">
+  <h2>Okay Yash… hear me out 🥺💖</h2>
+
+  <div class="card-container">
+    <div class="card">
+      <h3>5 Pros of Dating Me 💕</h3>
+      <ul>
+        <li>I’ll care for you and your inner child deeply</li>
+        <li>I’ll listen and support you</li>
+        <li>I’ll choose you every single day</li>
+        <li>I’ll bring warmth and laughterwith my silly locigics</li>
+        <li>I’ll grow with you</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5 Cons 😌</h3>
+      <ul>
+        <li>I might irritate you</li>
+        <li>I get emotional, and complaint always</li>
+        <li>I’ll kill your peace</li>
+        <li>I might steal your clothes</li>
+        <li>I’ll do gandi chizae with you</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Now that you know all this, Yash… you can decide again 💌</p>
+  <button class="back" onclick="showPage(1)">⬅ Back to Main 💖</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="slide" id="page4">
+  <h2>Hmm… I kind of knew this anyway, Yash 💔</h2>
+  <p>But still… was hoping for a different answer.</p>
+  <button class="back" onclick="showPage(1)">⬅ Back to Main 💖</button>
+</div>
+
+<script>
+function showPage(num) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+
+const heartsContainer = document.querySelector('.hearts');
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '💖';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
